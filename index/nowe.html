@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnarchiaRP</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+color:#fff;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+#bgVideo{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+filter:blur(6px) brightness(.35);
+transform:scale(1.1);
+}
+
+body::after{
+content:"";
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.6);
+z-index:-1;
+}
+
+/* NAV */
+nav{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+width:90%;
+max-width:1200px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 20px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.08);
+border-radius:15px;
+z-index:999;
+}
+
+nav .logo{
+font-weight:800;
+color:#ff003c;
+letter-spacing:3px;
+}
+
+nav a{
+color:#fff;
+text-decoration:none;
+margin-left:20px;
+opacity:.7;
+transition:.3s;
+}
+
+nav a:hover{
+opacity:1;
+color:#ff003c;
+}
+
+/* HERO */
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 8%;
+}
+
+.hero-text{
+max-width:600px;
+}
+
+.hero-text small{
+letter-spacing:3px;
+opacity:.7;
+}
+
+.hero-text h1{
+font-size:72px;
+}
+
+.hero-text h1 span{
+color:#ff003c;
+}
+
+.hero-text p{
+opacity:.7;
+margin-top:10px;
+}
+
+.buttons{
+margin-top:25px;
+display:flex;
+gap:15px;
+}
+
+.btn{
+padding:12px 20px;
+border-radius:10px;
+text-decoration:none;
+font-weight:600;
+transition:.3s;
+}
+
+.btn1{background:#ff003c;color:#fff;}
+.btn1:hover{transform:scale(1.05);}
+.btn2{border:1px solid #ff003c;color:#fff;}
+.btn2:hover{background:rgba(255,0,60,.1);}
+
+/* LOGO GLASS KOŁO */
+.hero-logo-wrap{
+width:420px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.hero-logo{
+width:320px;
+height:320px;
+border-radius:50%;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+background:rgba(255,255,255,0.06);
+border:1px solid rgba(255,255,255,0.15);
+backdrop-filter:blur(18px);
+
+box-shadow:0 0 40px rgba(255,0,60,0.25);
+
+animation:float 5s ease-in-out infinite;
+}
+
+.hero-logo img{
+width:65%;
+height:auto;
+filter:drop-shadow(0 0 20px rgba(255,0,60,0.4));
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+
+/* SEKCJE */
+.section{
+padding:100px 8%;
+}
+
+.title{
+text-align:center;
+margin-bottom:40px;
+}
+
+.title h2{font-size:38px;}
+.title p{opacity:.6;margin-top:10px;}
+
+.box{
+max-width:900px;
+margin:auto;
+background:rgba(255,255,255,.04);
+padding:25px;
+border-radius:15px;
+border:1px solid rgba(255,255,255,.08);
+line-height:1.7;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:rgba(255,255,255,.04);
+padding:20px;
+border-radius:15px;
+border:1px solid rgba(255,255,255,.08);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+border-color:#ff003c;
+}
+
+/* DISCORD */
+.discord-box{
+background:rgba(255,255,255,.04);
+padding:60px 30px;
+border-radius:15px;
+border:1px solid rgba(255,255,255,.08);
+max-width:900px;
+margin:80px auto 0 auto;
+text-align:center;
+display:flex;
+flex-direction:column;
+gap:15px;
+align-items:center;
+justify-content:center;
+}
+
+/* KONTAKT */
+.kontakt-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+}
+
+@media(max-width:800px){
+.kontakt-grid{grid-template-columns:1fr;}
+}
+
+form input, form select, form textarea{
+width:100%;
+padding:10px;
+margin-bottom:10px;
+border-radius:10px;
+border:1px solid rgba(255,255,255,.2);
+background:rgba(0,0,0,.3);
+color:#fff;
+}
+
+form button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#ff003c;
+color:#fff;
+cursor:pointer;
+font-weight:600;
+}
+
+form button:hover{
+transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<video id="bgVideo" autoplay muted loop>
+<source src="video.mp4" type="video/mp4">
+</video>
+
+<!-- NAV -->
+<nav>
+<div class="logo">ANARCHIARP</div>
+<div>
+<a href="#home">Home</a>
+<a href="#onas">O nas</a>
+<a href="#oferta">Oferta</a>
+<a href="#discord">Discord</a>
+<a href="#kontakt">Kontakt</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+<div class="hero-text">
+<small>NAPISZ SWOJĄ HISTORIĘ OD NOWA</small>
+<h1>ANARCHIA<span>RP</span></h1>
+<p>Polski serwer FiveM RolePlay</p>
+
+<div class="buttons">
+<a href="#" class="btn btn1">DOŁĄCZ</a>
+<a href="#" class="btn btn2">DISCORD</a>
+</div>
+</div>
+
+<!-- LOGO -->
+<div class="hero-logo-wrap">
+<div class="hero-logo">
+<img src="logo.png">
+</div>
+</div>
+
+</section>
+
+<!-- O NAS -->
+<section class="section" id="onas">
+<div class="title"><h2>O NAS</h2></div>
+<div class="box">
+AnarchiaRP powstała z pasji do RolePlay...
+</div>
+</section>
+
+<!-- OFERTA -->
+<section class="section">
+<div class="title"><h2>CO OFERUJEMY</h2></div>
+<div class="grid">
+<div class="card">Roleplay</div>
+<div class="card">Ekonomia</div>
+<div class="card">24/7 Online</div>
+<div class="card">Eventy</div>
+<div class="card">Pomocna administracja</div>
+</div>
+</section>
+
+<!-- DISCORD -->
+<section class="section" id="discord">
+<div class="discord-box">
+<h2>DISCORD</h2>
+<a class="btn btn1" href="https://discord.gg/" target="_blank">DOŁĄCZ</a>
+</div>
+</section>
+
+<!-- KONTAKT -->
+<section class="section" id="kontakt">
+<div class="title"><h2>KONTAKT</h2></div>
+
+<div class="kontakt-grid">
+
+<div class="box">
+<h3 style="color:#ff003c;">Jak sporządzić zgłoszenie?</h3>
+<br>
+<p>Podaj nick, Discord ID, opis oraz dowody.</p>
+<p>W sprawach kar możesz użyć formularza na stronie.</p>
+</div>
+
+<div class="box">
+<form id="ticketForm">
+
+<input type="text" placeholder="Nick" required>
+<input type="text" placeholder="Discord ID" required>
+
+<select required>
+<option value="">Typ sprawy</option>
+<option>Problem techniczny</option>
+<option>Skarga na gracza</option>
+<option>Skarga na administrację</option>
+<option>Odwołanie kary</option>
+<option>Pytania ogólne</option>
+<option>Inne</option>
+</select>
+
+<textarea placeholder="Opis" required></textarea>
+<textarea placeholder="Dowody"></textarea>
+
+<button type="submit">Wyślij</button>
+
+</form>
+</div>
+
+</div>
+</section>
+
+<!-- WEBHOOK -->
+<script>
+document.getElementById("ticketForm").addEventListener("submit", async function(e){
+e.preventDefault();
+
+const i=this.querySelectorAll("input,select,textarea");
+
+const webhookURL="https://discord.com/api/webhooks/1520437990793416825/YDOqq5n1UPATMllBj5hy1qYRBU3HCPdQmksmuI7FHXtFhdg40ztZ_h8ey-s3LmSBPszu";
+
+await fetch(webhookURL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+content:`📩 NOWE ZGŁOSZENIE
+
+Nick: ${i[0].value}
+Discord: ${i[1].value}
+Typ: ${i[2].value}
+Opis: ${i[3].value}
+Dowody: ${i[4].value||"Brak"}`
+})
+});
+
+alert("Wysłano!");
+this.reset();
+});
+</script>
+
+</body>
+</html>
